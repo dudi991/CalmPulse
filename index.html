@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CalmPulse – Your Pulse for Inner Calm</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: #111;
+      background: #faf9f7;
+      scroll-behavior: smooth;
+      line-height: 1.6;
+      letter-spacing: -0.01em;
+    }
+
+    /* ——— ELEGANT SCROLLING HEADER ——— */
+    header {
+      max-width: 1200px;
+      margin: auto;
+      padding: 32px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(12px);
+      transition: all 0.4s ease;
+    }
+
+    header.scrolled {
+      padding: 18px 24px;
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+    }
+
+    .logo a {
+      color: #111;
+      text-decoration: none;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      transition: font-size 0.4s ease;
+    }
+
+    header.scrolled .logo a {
+      font-size: 23px;
+    }
+
+    nav {
+      display: flex;
+      gap: 28px;
+      transition: gap 0.4s ease;
+    }
+
+    nav a {
+      color: #333;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    header.scrolled nav {
+      gap: 22px;
+    }
+
+    .hamburger {
+      display: none;
+      cursor: pointer;
+      z-index: 11;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: #111;
+      margin: 5px 0;
+      transition: 0.3s;
+    }
+
+    @media (max-width: 800px) {
+      nav {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        height: 100vh;
+        width: 280px;
+        background: #fff;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition: right 0.4s ease;
+      }
+
+      nav.active {
+        right: 0;
+      }
+
+      nav a {
+        font-size: 20px;
+        margin: 20px 0;
+      }
+
+      .hamburger {
+        display: block;
+      }
+
+      .hamburger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(7px, 7px);
+      }
+
+      .hamburger.active span:nth-child(2) {
+        opacity: 0;
+      }
+
+      .hamburger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -7px);
+      }
+    }
+
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 720px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.1) 50%, rgba(0, 0, 0, 0.45) 100%);
+      z-index: 1;
+    }
+
+    .hero-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 35%;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      padding: 0 24px;
+      color: #fff;
+      text-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero h1 {
+      font-size: clamp(64px, 10vw, 120px);
+      font-weight: 300;
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 span {
+      font-weight: 600;
+    }
+
+    .hero .subline {
+      font-size: clamp(28px, 5.5vw, 52px);
+      font-weight: 300;
+      letter-spacing: -0.02em;
+      opacity: 0.95;
+    }
+
+    .intro {
+      padding: 100px 24px 80px;
+      text-align: center;
+      background: #faf9f7;
+    }
+
+    .intro p {
+      font-size: clamp(38px, 7vw, 68px);
+      font-weight: 300;
+      line-height: 1.18;
+      max-width: 900px;
+      margin: 0 auto;
+      color: #111;
+      letter-spacing: -0.03em;
+    }
+
+    .intro p strong {
+      font-weight: 600;
+    }
+
+    .section {
+      max-width: 1100px;
+      margin: 100px auto;
+      padding: 0 24px;
+      text-align: center;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 40px;
+      justify-items: center;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .feature {
+      padding: 32px 20px;
+      max-width: 360px;
+      width: 100%;
+      text-align: center;
+      background: #fff;
+      border-radius: 24px;
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+    }
+
+    .feature:hover {
+      transform: translateY(-12px) scale(1.04);
+      box-shadow: 0 40px 80px rgba(0, 0, 0, 0.12);
+    }
+
+    .feature svg {
+      width: 36px;
+      height: 36px;
+      stroke: #111;
+      margin-bottom: 16px;
+    }
+
+    .feature h3 {
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      margin-bottom: 10px;
+    }
+
+    .feature p {
+      font-size: 18px;
+      color: #555;
+      line-height: 1.6;
+    }
+
+    .why {
+      background: #f2f1ef;
+      padding: 100px 40px;
+      border-radius: 32px;
+      max-width: 1000px;
+      margin: 100px auto;
+    }
+
+    .why h2 {
+      margin-bottom: 80px;
+    }
+
+    .why-text {
+      max-width: 780px;
+      margin: 0 auto;
+      font-size: 26px;
+      line-height: 1.78;
+      font-weight: 300;
+      color: #222;
+      letter-spacing: -0.01em;
+    }
+
+    .why-text strong {
+      font-weight: 600;
+      color: #111;
+    }
+
+    .faq-wrapper {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .faq-wrapper details {
+      text-align: left;
+      display: inline-block;
+      width: 100%;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .faq-wrapper summary {
+      text-align: center;
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      cursor: pointer;
+      list-style: none;
+      padding: 20px 0;
+      border-bottom: 1px solid #e5e5e5;
+    }
+
+    .faq-wrapper summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-wrapper p {
+      margin: 20px auto 0;
+      padding: 0 20px;
+      text-align: center;
+      color: #666;
+    }
+
+    .newsletter {
+      background: #ebeae7;
+      padding: 80px 40px;
+      border-radius: 32px;
+      max-width: 800px;
+      margin: 100px auto;
+      text-align: center;
+    }
+
+    .newsletter h2 {
+      font-size: 40px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+    }
+
+    .newsletter p {
+      margin-bottom: 20px;
+      font-size: 20px;
+      color: #444;
+    }
+
+    .trust {
+      font-size: 14px;
+      color: #777;
+      margin: 20px auto 0;
+      max-width: 500px;
+    }
+
+    .newsletter form {
+      display: flex;
+      gap: 12px;
+      max-width: 500px;
+      margin: 30px auto 0;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .newsletter input[type="email"] {
+      flex: 1;
+      min-width: 280px;
+      padding: 18px 20px;
+      border-radius: 12px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    .newsletter button {
+      padding: 18px 32px;
+      border: none;
+      border-radius: 12px;
+      background: #111;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    footer {
+      padding: 80px 20px 40px;
+      text-align: center;
+      color: #999;
+      font-size: 14px;
+      background: #faf9f7;
+    }
+
+    .footer-links a {
+      color: #999;
+      text-decoration: none;
+      margin: 0 12px;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    @media(max-width:700px) {
+      .hero h1 {
+        font-size: clamp(52px, 11vw, 90px);
+      }
+
+      .intro {
+        padding: 80px 20px 60px;
+      }
+
+      .intro p {
+        font-size: 38px;
+      }
+
+      .section {
+        margin: 80px auto;
+      }
+
+      .section h2 {
+        font-size: 38px;
+      }
+
+      .why {
+        padding: 80px 24px;
+      }
+
+      .why-text {
+        font-size: 22px;
+      }
+
+      .newsletter h2 {
+        font-size: 32px;
+      }
+
+      .newsletter form {
+        flex-direction: column;
+      }
+
+      .newsletter button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header id="header">
+    <div class="logo"><a href="index.html">CalmPulse</a></div>
+    <nav id="nav">
+      <a href="#why">Why CalmPulse?</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a href="#newsletter">Newsletter</a>
+    </nav>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <img src="./images/7.png" alt="CalmPulse – The adaptive vibration blanket" class="hero-image">
+    <div class="hero-content">
+      <h1>Your Pulse.<br><span>Your Calm.</span></h1>
+      <p class="subline">The adaptive vibration blanket</p>
+    </div>
+  </section>
+
+  <section class="intro" data-aos="fade-up">
+    <p>A blanket that senses your heartbeat –<br>and <strong>calms you in minutes</strong>.</p>
+  </section>
+
+  <section class="section" id="why" data-aos="fade-up">
+    <h2>Why CalmPulse?</h2>
+    <div class="feature-grid">
+      <div class="feature" data-aos="fade-up" data-aos-delay="100">
+        <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+          viewBox="0 0 24 24">
+          <path d="M12 3v18m9-9H3" />
+        </svg>
+        <h3>Adaptive Vibrations</h3>
+        <p>Synchronized micro-vibrations promote deep relaxation – gentle and scientifically inspired.</p>
+      </div>
+      <div class="feature" data-aos="fade-up" data-aos-delay="200">
+        <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+          viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+        </svg>
+        <h3>Intuitive & Minimalist</h3>
+        <p>The magnetic Pebble controller – one button, instant calm.</p>
+      </div>
+      <div class="feature" data-aos="fade-up" data-aos-delay="300">
+        <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+          viewBox="0 0 24 24">
+          <path d="M5 13l4 4L19 7" />
+        </svg>
+        <h3>Deeper Sleep Phases</h3>
+        <p>Rhythmic impulses support the natural transition into deep sleep.</p>
+      </div>
+      <div class="feature" data-aos="fade-up" data-aos-delay="400">
+        <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+          viewBox="0 0 24 24">
+          <rect x="3" y="3" width="18" height="18" rx="4" />
+        </svg>
+        <h3>Premium Materials</h3>
+        <p>Soft, breathable, durable – a luxurious feel.</p>
+      </div>
+      <div class="feature" data-aos="fade-up" data-aos-delay="500">
+        <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+          viewBox="0 0 24 24">
+          <path d="M12 2a10 10 0 0 1 10 10a10 10 0 0 1-10 10" />
+        </svg>
+        <h3>No Blue Light</h3>
+        <p>100 % screen-free – perfect for your evening routine.</p>
+      </div>
+      <div class="feature" data-aos="fade-up" data-aos-delay="600">
+        <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+          viewBox="0 0 24 24">
+          <path d="M12 12h.01M8 12h.01M16 12h.01" />
+        </svg>
+        <h3>Comfortable Weight</h3>
+        <p>Optimally balanced weight for the Deep-Touch-Pressure effect.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section why" id="how" data-aos="fade-up">
+    <h2>How it works</h2>
+    <div class="why-text">
+      <p>Rhythmic <strong>sensory stimulation</strong> is a research-backed principle proven <br>to <strong>reduce
+          stress</strong> and <strong>improve heart-rate variability</strong>.</p>
+      <p>Gentle, regular pulses naturally guide the body into <strong>deeper relaxation</strong> –<br>without screens,
+        without apps, without distraction.</p>
+    </div>
+  </section>
+
+  <section class="section" data-aos="fade-up">
+    <div class="faq-wrapper" id="faq">
+      <h2>FAQ</h2>
+      <details>
+        <summary>How does CalmPulse feel?</summary>
+        <p>The vibrations are gentle, even, and unobtrusive — they support you without distracting.</p>
+      </details>
+      <details>
+        <summary>What health benefits does CalmPulse offer?</summary>
+        <p>Regular use can measurably reduce stress, improve heart-rate variability, shorten time to fall asleep, and
+          extend deep-sleep phases — effects backed by studies on rhythmic sensory stimulation.</p>
+      </details>
+      <details>
+        <summary>Is it just “healthy” — or does it simply feel amazing?</summary>
+        <p>Yes — it simply <strong>feels incredible</strong>. Many describe it as a gentle, comforting embrace — a sense
+          of security and deep relaxation that noticeably improves overall well-being, beyond measurable health
+          benefits.</p>
+      </details>
+      <details>
+        <summary>When will CalmPulse be available?</summary>
+        <p>We’re finalizing production. You’ll receive exactly one email via the newsletter when pre-orders open.</p>
+      </details>
+      <details>
+        <summary>Is there an app?</summary>
+        <p>No — by design. CalmPulse was created to get you away from screens.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="newsletter" id="newsletter" data-aos="fade-up">
+    <h2>Coming soon</h2>
+    <p>Join the list – you’ll get <strong>exactly one email</strong> when pre-orders open.</p>
+
+    <form action="https://formspree.io/f/xblrewnj" method="POST">
+      <input type="email" name="email" placeholder="your@email.com" required>
+      <button type="submit">Notify me</button>
+    </form>
+
+    <div class="trust">Your email stays private. One message only. Promise.</div>
+  </section>
+
+  <footer>
+    © 2025 CalmPulse · All rights reserved<br>
+    <div class="footer-links">
+      <a href="imprint.html">Imprint</a> ·
+      <a href="privacy.html">Privacy</a> ·
+      <a href="contact.html">Contact</a>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 1200, easing: "ease", once: true });
+
+    // Scrolled header effect
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 100) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // Hamburger menu
+    const hamburger = document.getElementById('hamburger');
+    const nav = document.getElementById('nav');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      nav.classList.toggle('active');
+    });
+  </script>
+</body>
+
+</html>
